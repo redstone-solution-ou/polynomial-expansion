@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polynomial-expansion"
+version = "0.1.0"
+description = "Polynomial expansion with a check of each step: a benchmark and an RL environment for language models"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7", "sympy>=1.12"]
+
+[project.urls]
+Homepage = "https://github.com/redstone-solution-ou/polynomial-expansion"
+
+[tool.setuptools]
+packages = ["polynomial_expansion"]
+
+[tool.setuptools.package-data]
+polynomial_expansion = ["held_out_seeds.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
